@@ -56,3 +56,8 @@ RUN savedAptMark="$(apt-mark showmanual)" \
     && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false \
     && docker-php-source delete \
     && rm -rf /tmp/pear /var/lib/apt/lists/* /var/cache/apt/archives/*
+
+ARG IMAGE_VERSION
+ARG BASE_DIGEST
+LABEL org.opencontainers.image.version="$IMAGE_VERSION" \
+      org.opencontainers.image.base.digest="$BASE_DIGEST"
